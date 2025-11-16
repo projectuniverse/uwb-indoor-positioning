@@ -8,7 +8,7 @@
     <string name="auto_mode">Auto Mode</string>
     <string name="choose_role">Please choose whether this device should act as a UWB Responder or a UWB Anchor</string>
     <string name="no_uwb_support">Unfortunately, your device cannot run this app, because it does not support Ultra Wideband</string>
-    <string name="device_does_not_support_uwb_ranging">Unfortunately, your device cannot run this app. While your device does support UWB, it does not support UWB ranging.</string>
+    <string name="device_does_not_support_uwb_ranging">Unfortunately, your device cannot run this app. While your device supports UWB, it lacks required ranging capabilities. Distance: %1$s, Azimuth: %2$s, Elevation: %3$s.</string>
     <string name="go_to_settings">Go to settings</string>
     <string name="input_position">Please input this anchor\'s exact coordinates and compass bearing</string>
     <string name="start">Start</string>

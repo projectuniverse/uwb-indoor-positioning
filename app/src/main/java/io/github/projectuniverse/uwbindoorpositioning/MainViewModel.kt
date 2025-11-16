@@ -67,7 +67,7 @@ class MainViewModel @Inject constructor(
     private val _isDeviceUWBCapableState = MutableStateFlow(isDeviceUWBCapable())
     private val _isLocationTurnedOnState = MutableStateFlow(isLocationTurnedOn())
     private val _arePermissionsGrantedState = MutableStateFlow(arePermissionsGranted())
-    private val _doesDeviceSupportUWBRangingState = MutableStateFlow<Boolean?>(null)
+    private val _doesDeviceSupportUWBRangingState = MutableStateFlow<UwbRangingSupport?>(null)
     private val _isUWBAvailableState = MutableStateFlow<Boolean?>(null)
     val isDeviceUWBCapableState = _isDeviceUWBCapableState.asStateFlow()
     val isLocationTurnedOnState = _isLocationTurnedOnState.asStateFlow()
@@ -94,7 +94,11 @@ class MainViewModel @Inject constructor(
                 }
             }
             else {
-                _doesDeviceSupportUWBRangingState.value = false
+                _doesDeviceSupportUWBRangingState.value = UwbRangingSupport(
+                    distance = false,
+                    azimuth = false,
+                    elevation = false
+                )
                 _isUWBAvailableState.value = false
             }
         }
@@ -109,7 +113,7 @@ class MainViewModel @Inject constructor(
      * Some devices support UWB but not UWB ranging. This functions returns true in that case, otherwise false.
      * The function returns null if UWB is unavailable and an answer cannot be determined.
      */
-    private suspend fun doesDeviceSupportUWBRanging() : Boolean? {
+    private suspend fun doesDeviceSupportUWBRanging() : UwbRangingSupport? {
         try {
             val controllerSessionScope = uwbManager.controllerSessionScope()
             val isDistanceSupported = controllerSessionScope.rangingCapabilities.isDistanceSupported
@@ -117,7 +121,11 @@ class MainViewModel @Inject constructor(
                 controllerSessionScope.rangingCapabilities.isAzimuthalAngleSupported
             val isElevationAngleSupported =
                 controllerSessionScope.rangingCapabilities.isElevationAngleSupported
-            return isDistanceSupported && isAzimuthalAngleSupported && isElevationAngleSupported
+            return UwbRangingSupport(
+                distance = isDistanceSupported,
+                azimuth = isAzimuthalAngleSupported,
+                elevation = isElevationAngleSupported
+            )
         } catch (exception: UwbServiceNotAvailableException) {
             return null
         }

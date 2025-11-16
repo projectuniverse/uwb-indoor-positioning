@@ -30,6 +30,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import io.github.projectuniverse.uwbindoorpositioning.R
+import io.github.projectuniverse.uwbindoorpositioning.UwbRangingSupport
 import io.github.projectuniverse.uwbindoorpositioning.data.AppTheme
 import io.github.projectuniverse.uwbindoorpositioning.ui.screens.anchor.AnchorCoordinatesScreen
 import io.github.projectuniverse.uwbindoorpositioning.ui.screens.anchor.AnchorCoordinatesViewModel
@@ -108,7 +109,7 @@ fun UWBIndoorPositioningApp(
     isDeviceUWBCapable: Boolean,
     isLocationTurnedOn: Boolean,
     arePermissionsGranted: Boolean,
-    doesDeviceSupportUWBRanging: Boolean?,
+    doesDeviceSupportUWBRanging: UwbRangingSupport?,
     isUWBAvailable: Boolean?,
     selectedTheme: AppTheme,
     setAppTheme: (AppTheme) -> Unit,
@@ -188,10 +189,18 @@ fun UWBIndoorPositioningApp(
                 )
             }
         }
-        else if (doesDeviceSupportUWBRanging == null || !doesDeviceSupportUWBRanging) {
+        else if (doesDeviceSupportUWBRanging == null || !doesDeviceSupportUWBRanging.isFullySupported) {
             if (doesDeviceSupportUWBRanging != null) {
+                val distanceText = if (doesDeviceSupportUWBRanging.distance) "Yes" else "No"
+                val azimuthText = if (doesDeviceSupportUWBRanging.azimuth) "Yes" else "No"
+                val elevationText = if (doesDeviceSupportUWBRanging.elevation) "Yes" else "No"
                 UWBErrorScreen(
-                    errorMessage = stringResource(R.string.device_does_not_support_uwb_ranging),
+                    errorMessage = stringResource(
+                        R.string.device_does_not_support_uwb_ranging,
+                        distanceText,
+                        azimuthText,
+                        elevationText
+                    ),
                     modifier = rootModifier
                 )
             }

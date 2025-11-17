@@ -8,16 +8,17 @@ plugins {
     alias(libs.plugins.jetbrains.kotlin.plugin.serialization)
     // For the Maps API key
     alias(libs.plugins.google.android.libraries.mapsplatform.secrets.gradle.plugin)
+    alias(libs.plugins.compose.compiler)
 }
 
 android {
     namespace = "io.github.projectuniverse.uwbindoorpositioning"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "io.github.projectuniverse.uwbindoorpositioning"
         minSdk = 31
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
